@@ -1976,6 +1976,57 @@
       }
     });
 
+    function exportPNG(copyOnly) {
+      selected = null; pendingOut = null; render();
+      const clone = svg.cloneNode(true);
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone.setAttribute("width", "1440"); clone.setAttribute("height", "880");
+      clone.querySelectorAll(".sandbox-wire-hit,.sandbox-pin").forEach((el) => el.remove());
+      const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      bg.setAttribute("x", "0"); bg.setAttribute("y", "0");
+      bg.setAttribute("width", "720"); bg.setAttribute("height", "440");
+      bg.setAttribute("fill", "#FFF8EC");
+      clone.insertBefore(bg, clone.firstChild);
+      const svgText = new XMLSerializer().serializeToString(clone);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = 1600; c.height = 1120;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#FFF8EC"; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = "#1E1B18"; ctx.lineWidth = 4; ctx.strokeRect(24, 24, c.width - 48, c.height - 48);
+        ctx.fillStyle = "#1E1B18"; ctx.textAlign = "center";
+        ctx.font = "700 52px Fredoka, Nunito, sans-serif";
+        ctx.fillText("My NAND Circuit", c.width / 2, 96);
+        ctx.drawImage(img, 80, 130, 1440, 880);
+        const handle = loadState().handle;
+        ctx.font = "700 30px Nunito, sans-serif"; ctx.fillStyle = "#574F46";
+        ctx.fillText((handle ? "@" + handle + "  \u00b7  " : "") + "NAND Mini-Lab \u00b7 riyad-x1.github.io/nand-mini-lab", c.width / 2, 1072);
+        c.toBlob(async (blob) => {
+          if (!blob) { setNote("Picture export failed in this browser."); return; }
+          if (copyOnly && navigator.clipboard && window.ClipboardItem) {
+            try {
+              await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+              setNote("Circuit picture copied \u2014 paste it anywhere!");
+              return;
+            } catch (_) { /* fall through to download */ }
+          }
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "nand-mini-lab-circuit.png";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          setNote("Circuit picture downloaded as PNG.");
+        }, "image/png");
+      };
+      img.onerror = () => setNote("Picture export failed in this browser.");
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+    }
+    const dlBtn = $("sbDownloadPng");
+    if (dlBtn) dlBtn.addEventListener("click", () => exportPNG(false));
+    const cpBtn = $("sbCopyPng");
+    if (cpBtn) cpBtn.addEventListener("click", () => exportPNG(true));
+
     if (!load()) template("not");
     else render();
     svg.style.touchAction = "none";

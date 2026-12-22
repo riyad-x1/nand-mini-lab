@@ -66,3 +66,10 @@ Base commit: `9348aaa`. File changed: `script.js` only (plus this README section
 - Design/structure unchanged; no other pages touched.
 
 Tested with jsdom full playthrough: solved Chapter 1 Levels 1→8 clicking Next each time (Level 8 → "Next Chapter" → Chapter 2 Level 1), continued Chapter 2 Levels 1→5, solved Level 6 SR-Latch (set then hold) → "Finish: Get Scorecard" opened the scorecard modal. Timed mode at Puzzle 8 verified separately.
+
+### 2026-12-22 — Sandbox circuit picture download (for Grok to review)
+Files changed: `sandbox.html`, `script.js`, `README.md` (this section).
+
+- Sandbox previously had no way to save a built circuit as a picture. Added **Download PNG** and **Copy Image** buttons to the sandbox toolbar (`#sbDownloadPng`, `#sbCopyPng`).
+- Export (`exportPNG` in `initSandbox`): deselects, serializes the sandbox SVG (hit-areas/pin overlays stripped, cream background added), draws it on a 1600×1120 cream canvas with "My NAND Circuit" title, saved X handle (if any) and site URL, then downloads `nand-mini-lab-circuit.png` — or copies the PNG to the clipboard (falls back to download if clipboard image write is unavailable).
+- Tested with jsdom: buttons present, default NOT template rendered (1 switch / 1 NAND / bulb lit), Download PNG produced `nand-mini-lab-circuit.png` with success note.
