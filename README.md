@@ -1,17 +1,41 @@
-# NAND Mini-Lab
+# NAND Mini-Lab V2
 
-A playful, hand-drawn static web workbook for learning **NAND logic circuits** in the TapeOut Protocol community.
+A playful, hand-drawn notebook website for learning **NAND logic circuits** in the TapeOut community.
 
 **Live site:** https://riyad-x1.github.io/nand-mini-lab/
 
-## What's Inside
-- **Home (`index.html`)**: Live interactive NAND circuit demo right in the hero + quick tour.
-- **8 Interactive Puzzles (`puzzles.html`)**: Step-by-step from a single NAND gate to NOT, AND, OR, NOR, a 3-Switch Lock, and 4-NAND XOR, with truth tables, hints, and an X-ready scorecard.
-- **Daily Puzzle (`daily.html`)**: Deterministic daily circuit from the calendar date, local streak tracking, and Wordle-style shareable result text.
-- **Silicon Pass (`silicon-pass.html`)**: Museum-style community ID card maker rendered on high-DPI HTML5 Canvas with gold foil borders and a red wax seal, downloadable as PNG.
-- **My Notebook (`notebook.html`)**: Personal progress tracker, badges, and saved Silicon Pass preview powered 100% by `localStorage`.
+## Pages
+- **Home (`index.html`)**: Interactive NAND demo in the hero, feature tour, and a live preview of the fastest speedrunners.
+- **Puzzles (`puzzles.html`)**: Chapter 1 (8 core gate puzzles: NAND, NOT, AND, OR, NOR, 3-Switch Lock, XOR) and Chapter 2 (6 chip circuits: XNOR, 2-to-1 MUX, Half Adder, 2-to-4 Decoder, Majority Vote, SR-Latch memory). **Normal Mode** for relaxed learning and **Timed Challenge** (speedrun stopwatch) that posts verified runs to the global board.
+- **Sandbox (`sandbox.html`)**: Free playground. Add switches, NAND gates and bulbs, tap an output pin then an input pin to wire, drag nodes, tap a wire to remove it. Starter templates: NOT, AND, XOR, Clear. Works with mouse and touch.
+- **Daily (`daily.html`)**: One deterministic circuit per UTC day from a pool of 24, solve timer, streak tracking (shown as "1 day" / "2 days"), copyable share text, and today's live Top 5.
+- **Leaderboard (`leaderboard.html`)**: Live global Top 50 for Chapter 1 Speedrun, Chapter 2 Speedrun and Today's Daily, with X profile pictures and hand-drawn Top 5 Quality Badges (#1 Master Architect, #2 Silicon Tactician, #3 Gate Virtuoso, #4 Logic Crafter, #5 Circuit Pioneer). Also hosts the PNG Scorecard (Download PNG / Copy Image) with the player's X profile picture and Top 5 seal.
+- **Learn (`learn.html`)**: How to Play guide, the "From 1 NAND to a CPU" visual guide, and two video slots (How to Play walkthrough, Blonskr's Chip-Making Story).
+- **Silicon Pass (`silicon-pass.html`)**: 1720x1080 museum-style member card with gold double border, barcode, red wax seal, auto-loaded X profile picture (or manual upload), and a Top 5 Quality Badge stamp when the handle is ranked.
+- **Notebook (`notebook.html`)**: Personal progress, best timed run, daily streak, puzzle checklist, saved Silicon Pass preview, and 6 ink skill badges (First Spark, Chapter 1 Master, Chip Architect, Speedrunner, Daily Streak, Sandbox Maker).
 
-## Stack & Privacy
-- Pure static HTML, CSS, and vanilla JavaScript — zero frameworks, zero build steps, zero wallet connect, zero tracking.
-- Independent community project by **@Riyad_X1**. Not an official TapeOut website.
-- Learn more about TapeOut at [tapeout.net](https://tapeout.net).
+## Global Leaderboard backend
+Cloudflare Worker + D1: https://nand-mini-lab-leaderboard.riyad-x1.workers.dev
+- `GET /leaderboard?board=speedrun|chapter2|daily` (daily accepts `&day=YYYY-MM-DD`, default today UTC)
+- `POST /score` with `{ handle, board, puzzles_solved, time_ms, day? }`
+- Server-side anti-cheat enforces a minimum time (at least 3 s, and 1.5 s per puzzle). The site sends the real elapsed time, raised to that minimum when a run is faster.
+
+## Adding the videos later
+Open `script.js` and paste the links near the top:
+
+```js
+const VIDEO_CONFIG = {
+  howToPlayUrl: "",     // MP4 URL or YouTube link for the How to Play video
+  blonskrStoryUrl: ""   // MP4 URL or YouTube link for Blonskr's Chip-Making Story
+};
+```
+
+While a value is empty, the Learn page shows a "Video Coming Soon" notebook frame.
+
+## Stack and privacy
+- Static HTML, CSS and vanilla JavaScript. No frameworks, no build step, no wallet connect.
+- Progress is saved in the browser (`localStorage`). Only a posted score (X handle, board, puzzles solved, time) is sent to the leaderboard.
+- Profile pictures load from `unavatar.io`.
+
+Independent community project by **@Riyad_X1**. Not an official TapeOut website.
+Learn more about TapeOut at [tapeout.net](https://tapeout.net).

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Circuit Sandbox — NAND Mini-Lab</title>
+  <meta name="description" content="Place switches, NAND gates, and bulbs on graph paper and wire your own live logic circuits on mobile or desktop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="sandbox">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="NAND Mini-Lab Home">
+        <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">NAND</span>
+          <span class="brand-sub">Mini-Lab</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="puzzles.html">Puzzles</a></li>
+          <li><a href="sandbox.html" class="active">Sandbox</a></li>
+          <li><a href="daily.html">Daily</a></li>
+          <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="silicon-pass.html">Silicon Pass</a></li>
+          <li><a href="notebook.html">Notebook</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="index.html"><span>Home</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="puzzles.html"><span>Puzzles</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="sandbox.html" class="active"><span>Sandbox</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="daily.html"><span>Daily</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="leaderboard.html"><span>Leaderboard</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="learn.html"><span>Learn</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="silicon-pass.html"><span>Silicon Pass</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="notebook.html"><span>Notebook</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <span>Sandbox</span>
+      </nav>
+
+      <section class="page-hero">
+        <span class="pill-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8L4 17l3 3 4.9-4.9a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-2.8-2.8 2.4-2.8z"/></svg> Open Graph-Paper Workbench</span>
+        <h1>Free Circuit <span class="accent">Sandbox</span></h1>
+        <p>Place switches, NAND gates, and bulbs anywhere on the sheet. <strong>Tap an output pin (right circle), then tap an input pin (left circle)</strong> to wire them. Tap a switch to toggle 0/1, drag nodes to move, or tap any wire to remove it.</p>
+      </section>
+
+      <div class="sandbox-toolbar">
+        <div class="sandbox-tools-group">
+          <button type="button" class="btn btn-sm" id="sbAddSwitch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Switch</button>
+          <button type="button" class="btn btn-sm" id="sbAddNand"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> NAND</button>
+          <button type="button" class="btn btn-sm" id="sbAddBulb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Bulb</button>
+          <button type="button" class="btn btn-sm" id="sbDeleteSelected"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg> Delete Selected</button>
+        </div>
+        <div class="sandbox-tools-group">
+          <span style="font-size:0.82rem;font-weight:700;color:var(--ink-soft);">Starter:</span>
+          <button type="button" class="btn btn-sm" data-sb-template="not">NOT</button>
+          <button type="button" class="btn btn-sm" data-sb-template="and">AND</button>
+          <button type="button" class="btn btn-sm" data-sb-template="xor">XOR</button>
+          <button type="button" class="btn btn-sm" data-sb-template="clear">Clear</button>
+        </div>
+      </div>
+
+      <div class="sandbox-board-wrap">
+        <svg id="sandboxSvg" class="sandbox-svg" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Interactive NAND circuit sandbox"></svg>
+
+        <div class="sandbox-status-bar">
+          <span class="hand-note" id="sbStatusNote"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h4l2-4h3"/></svg> Ready — tap any output pin to start wiring, or drag nodes.</span>
+          <span id="sbStatsReadout" style="font-family:var(--font-mono);font-size:0.84rem;font-weight:600;">Switches: 0 | NANDs: 0 | Bulbs Lit: 0</span>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg width="30" height="19" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+          <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+        </svg>
+        <strong>NAND Mini-Lab</strong>
+        <span>— Learn TapeOut circuits by playing.</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="puzzles.html">Puzzles</a>
+        <a href="sandbox.html">Sandbox</a>
+        <a href="daily.html">Daily</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="learn.html">Learn</a>
+        <a href="silicon-pass.html">Silicon Pass</a>
+        <a href="notebook.html">Notebook</a>
+        <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">tapeout.net</a>
+      </div>
+
+      <div class="footer-disclaimer">
+        <span>Independent community project by @Riyad_X1. Not an official TapeOut website.</span>
+        <span>Official TapeOut site: <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">https://tapeout.net</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

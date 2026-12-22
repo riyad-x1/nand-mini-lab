@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NAND Mini-Lab — Learn circuits by playing</title>
-  <meta name="description" content="A playful hand-drawn notebook for learning TapeOut NAND logic gates, daily circuit puzzles, and Silicon Pass community cards.">
+  <meta name="description" content="A handcrafted notebook for learning TapeOut NAND logic gates, Chapter 2 chip circuits, Free Sandbox, Live Global Leaderboard, and Silicon Pass community cards.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -15,9 +15,9 @@
     <div class="container nav-inner">
       <a href="index.html" class="brand" aria-label="NAND Mini-Lab Home">
         <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
-</svg>
+          <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+        </svg>
         <span class="brand-text">
           <span class="brand-title">NAND</span>
           <span class="brand-sub">Mini-Lab</span>
@@ -28,14 +28,16 @@
         <ul class="nav-links">
           <li><a href="index.html" class="active">Home</a></li>
           <li><a href="puzzles.html">Puzzles</a></li>
-          <li><a href="daily.html">Daily Puzzle</a></li>
+          <li><a href="sandbox.html">Sandbox</a></li>
+          <li><a href="daily.html">Daily</a></li>
+          <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="learn.html">Learn</a></li>
           <li><a href="silicon-pass.html">Silicon Pass</a></li>
-          <li><a href="notebook.html">My Notebook</a></li>
+          <li><a href="notebook.html">Notebook</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="puzzles.html" class="btn btn-primary btn-sm nav-cta-desktop">Start playing →</a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"/>
@@ -48,11 +50,14 @@
 
     <div class="mobile-drawer" id="mobileDrawer">
       <ul>
-        <li><a href="index.html" class="active"><span>Home</span><span>→</span></a></li>
-        <li><a href="puzzles.html"><span>Puzzles</span><span>→</span></a></li>
-        <li><a href="daily.html"><span>Daily Puzzle</span><span>→</span></a></li>
-        <li><a href="silicon-pass.html"><span>Silicon Pass</span><span>→</span></a></li>
-        <li><a href="notebook.html"><span>My Notebook</span><span>→</span></a></li>
+        <li><a href="index.html" class="active"><span>Home</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="puzzles.html"><span>Puzzles</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="sandbox.html"><span>Sandbox</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="daily.html"><span>Daily</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="leaderboard.html"><span>Leaderboard</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="learn.html"><span>Learn</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="silicon-pass.html"><span>Silicon Pass</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="notebook.html"><span>Notebook</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
       </ul>
     </div>
   </header>
@@ -60,27 +65,27 @@
     <section class="home-hero">
       <div class="container home-hero-grid">
         <div>
-          <span class="pill-badge">💡 A playful intro to the <span class="accent">TapeOut</span> protocol</span>
+          <span class="pill-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> A playful intro to the <span class="accent">TapeOut</span> protocol</span>
           <h1 class="home-headline">Learn circuits<br>by <span class="accent">playing.</span></h1>
           <p class="home-intro">
-            TapeOut circuits are built from tiny <strong>NAND gates</strong> on-chain. Flip switches, wire up logic gates, and light the bulb — no setup, no wallet, just curiosity.
+            TapeOut circuits are built from tiny <strong>NAND gates</strong> on-chain. Flip switches, wire custom circuits in the sandbox, race the global clock, and light the bulb — no setup, no wallet, just curiosity.
           </p>
           <div class="hero-cta-row">
-            <a href="puzzles.html" class="btn btn-primary">▶ Start Level 1 — It's free</a>
-            <a href="silicon-pass.html" class="btn">Make Silicon Pass</a>
+            <a href="puzzles.html" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> Start Level 1 — Free</a>
+            <a href="sandbox.html" class="btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8L4 17l3 3 4.9-4.9a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-2.8-2.8 2.4-2.8z"/></svg> Open Sandbox</a>
           </div>
           <div class="hero-meta-strip">
             <div class="hero-meta-item">
-              <span>📓</span>
-              <div><strong>No setup</strong>Runs right in your browser</div>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <div><strong>14 Puzzles</strong>Chapter 1 &amp; Chapter 2</div>
             </div>
             <div class="hero-meta-item">
-              <span>⚡</span>
-              <div><strong>8 Puzzles + Daily</strong>Learn NAND to XOR in minutes</div>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a2 2 0 0 0 0 4h3"/><path d="M16 6h3a2 2 0 0 1 0 4h-3"/><line x1="12" y1="14" x2="12" y2="19"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
+              <div><strong>Global Board</strong>Top 5 quality badges</div>
             </div>
             <div class="hero-meta-item">
-              <span>🪪</span>
-              <div><strong>Silicon Pass</strong>Download your member card</div>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="17" y2="14"/></svg>
+              <div><strong>Silicon Pass</strong>With X photo &amp; seal</div>
             </div>
           </div>
         </div>
@@ -88,7 +93,7 @@
         <div class="hero-sketch-card">
           <div class="tape-strip"></div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span class="hand-note">try flipping a switch →</span>
+            <span class="hand-note">try flipping a switch</span>
             <span class="card-tag">LIVE NAND</span>
           </div>
           <div class="circuit-stage" id="heroCircuitStage"></div>
@@ -100,120 +105,110 @@
       </div>
     </section>
 
-    <section class="container">
-      <div class="section-divider">
-        <span>— Start with these three —</span>
-      </div>
-
-      <div class="cards-grid-3">
-        <article class="sketch-card tilt-left">
-          <div class="tape-strip"></div>
-          <div class="card-top-row">
-            <span class="card-num">1</span>
-            <span class="card-tag">8 PUZZLES</span>
-          </div>
-          <h3>Interactive Puzzles</h3>
-          <p>Step from a single NAND gate to NOT, AND, OR, NOR, a 3-switch lock, and the 4-NAND XOR boss.</p>
-          <div class="card-mini-diagram">
-            <svg width="210" height="64" viewBox="0 0 210 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="8" y="10" width="32" height="16" rx="8" fill="#D64541" stroke="#1E1B18" stroke-width="2"/>
-              <circle cx="32" cy="18" r="5" fill="#FFFDF8"/>
-              <rect x="8" y="38" width="32" height="16" rx="8" fill="#1E1B18" stroke="#1E1B18" stroke-width="2"/>
-              <circle cx="16" cy="46" r="5" fill="#FFFDF8"/>
-              <path d="M40 18 L66 18 L66 26 L78 26" stroke="#D64541" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M40 46 L66 46 L66 38 L78 38" stroke="#1E1B18" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round"/>
-              <path d="M78 14 L104 14 C118 14 124 22 124 32 C124 42 118 50 104 50 L78 50 Z" fill="#FFFDF8" stroke="#1E1B18" stroke-width="2.2"/>
-              <circle cx="129" cy="32" r="4" fill="#FFFDF8" stroke="#1E1B18" stroke-width="2"/>
-              <line x1="133" y1="32" x2="164" y2="32" stroke="#D64541" stroke-width="2.6"/>
-              <circle cx="182" cy="30" r="14" fill="#F6D55C" stroke="#1E1B18" stroke-width="2.2"/>
-              <rect x="176" y="44" width="12" height="7" rx="2" fill="#E6DEC8" stroke="#1E1B18" stroke-width="1.8"/>
-            </svg>
-          </div>
-          <div class="card-bottom-row">
-            <a href="puzzles.html" class="btn btn-primary btn-sm">Play puzzles →</a>
-            <span class="hand-note">~10 min</span>
-          </div>
-        </article>
-
-        <article class="sketch-card">
-          <div class="tape-strip beige"></div>
-          <div class="card-top-row">
-            <span class="card-num">2</span>
-            <span class="card-tag">DAILY</span>
-          </div>
-          <h3>Daily Circuit</h3>
-          <p>One fresh NAND puzzle every calendar day — same circuit for everyone, streak counter &amp; Wordle-style share.</p>
-          <div class="card-mini-diagram">
-            <div style="text-align:center;">
-              <div style="font-family:var(--font-mono);font-weight:700;font-size:0.95rem;margin-bottom:6px;">🔴 ⚪ → 💡</div>
-              <div class="hand-note red">new puzzle every midnight!</div>
-            </div>
-          </div>
-          <div class="card-bottom-row">
-            <a href="daily.html" class="btn btn-sm">Play today's →</a>
-            <span class="hand-note">~2 min</span>
-          </div>
-        </article>
-
-        <article class="sketch-card tilt-right">
-          <div class="tape-strip"></div>
-          <div class="card-top-row">
-            <span class="card-num">3</span>
-            <span class="card-tag">ID CARD</span>
-          </div>
-          <h3>Silicon Pass</h3>
-          <p>Craft a collectible museum-style TapeOut community pass with gold borders and a red wax seal. Download as PNG.</p>
-          <div class="card-mini-diagram">
-            <div style="border:1.5px solid #C5A059;background:#FBF8F1;border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:14px;width:100%;justify-content:space-between;">
-              <div>
-                <div style="font-family:var(--font-serif);font-weight:700;font-size:1.05rem;line-height:1.1;">Silicon Pass</div>
-                <div style="font-family:var(--font-mono);font-size:0.7rem;color:#7D6A46;">SP—0847—C</div>
-              </div>
-              <div style="width:28px;height:28px;border-radius:50%;background:#A62626;border:2px solid #7D1B18;flex-shrink:0;"></div>
-            </div>
-          </div>
-          <div class="card-bottom-row">
-            <a href="silicon-pass.html" class="btn btn-sm">Create pass →</a>
-            <span class="hand-note">PNG ready</span>
-          </div>
-        </article>
-      </div>
-
-      <div class="how-strip">
-        <div>
-          <strong style="font-family:var(--font-display);font-size:1.1rem;display:block;">How NAND Mini-Lab works</strong>
-          <span style="font-size:0.9rem;color:var(--ink-soft);">Every logic gate in a real chip can be built from NAND alone.</span>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l4 4L8 20H4v-4L17 3z"/></svg> Inside the V2 Notebook</span>
+          <h2>Four ways to explore silicon logic</h2>
         </div>
-        <div class="how-steps">
-          <span class="how-step">1. Flip a switch</span>
-          <span class="how-arrow">→</span>
-          <span class="how-step">2. NAND decides</span>
-          <span class="how-arrow">→</span>
-          <span class="how-step">3. Light answers</span>
+
+        <div class="cards-grid-4">
+          <a href="puzzles.html" class="feature-card">
+            <div class="card-tag">Chapter 1 + 2</div>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/></svg> Puzzles &amp; Timed Challenge</h3>
+            <p>Master 8 core NAND-to-XOR gates, then tackle 6 Chapter 2 chip circuits (XNOR, MUX, Half Adder, Decoder, Majority Vote, SR-Latch) in Normal or Speedrun Mode.</p>
+            <span class="card-link">Open puzzles <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+          </a>
+
+          <a href="sandbox.html" class="feature-card">
+            <div class="card-tag">Interactive Bench</div>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8L4 17l3 3 4.9-4.9a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-2.8-2.8 2.4-2.8z"/></svg> Free Circuit Sandbox</h3>
+            <p>Place switches, NAND gates, and bulbs on graph paper. Tap pins to wire your own logic gates or test feedback loops on phone or desktop.</p>
+            <span class="card-link">Build a circuit <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+          </a>
+
+          <a href="leaderboard.html" class="feature-card">
+            <div class="card-tag">Live Rankings</div>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a2 2 0 0 0 0 4h3"/><path d="M16 6h3a2 2 0 0 1 0 4h-3"/><line x1="12" y1="14" x2="12" y2="19"/><line x1="8" y1="19" x2="16" y2="19"/></svg> Global Leaderboard</h3>
+            <p>Submit verified Timed Challenge and Daily runs with your X handle. Top 5 builders earn hand-drawn quality badges stamped onto their PNG Scorecard.</p>
+            <span class="card-link">View rankings <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+          </a>
+
+          <a href="learn.html" class="feature-card">
+            <div class="card-tag">Guides &amp; Videos</div>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/><line x1="9" y1="17" x2="9" y2="21"/><line x1="15" y1="17" x2="15" y2="21"/><line x1="3" y1="9" x2="7" y2="9"/><line x1="3" y1="15" x2="7" y2="15"/><line x1="17" y1="9" x2="21" y2="9"/><line x1="17" y1="15" x2="21" y2="15"/></svg> Learn &amp; Blonskr's Story</h3>
+            <p>Read the visual "From 1 NAND to a CPU" notebook guide, follow the step-by-step How to Play walkthrough, and watch Blonskr's chip-making story.</p>
+            <span class="card-link">Read &amp; watch <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+          </a>
         </div>
-        <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Visit tapeout.net →</a>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px;">
+      <div class="container">
+        <div class="home-lb-preview">
+          <div class="home-lb-header">
+            <div>
+              <span class="pill-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><polyline points="8.5 14 7 21 12 18.5 17 21 15.5 14"/></svg> Live Global Speedrun Top 3</span>
+              <h2 style="font-family:var(--font-display);margin:8px 0 0;font-size:1.45rem;">Fastest Builders Right Now</h2>
+            </div>
+            <a href="leaderboard.html" class="btn btn-sm">Full Leaderboard <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a>
+          </div>
+          <div class="home-lb-list" id="homeTop3List">
+            <div class="lb-empty" style="grid-column:1/-1;padding:20px;">Loading live global rankings...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px;">
+      <div class="container">
+        <div class="how-strip">
+          <div class="how-step">
+            <div class="how-num">1</div>
+            <h4>Flip &amp; Wire</h4>
+            <p>Toggle switches (0 or 1) or wire NAND gates together to trace live current.</p>
+          </div>
+          <div class="how-step">
+            <div class="how-num">2</div>
+            <h4>Race the Clock</h4>
+            <p>Switch to Timed Challenge mode and submit verified runs to the global board.</p>
+          </div>
+          <div class="how-step">
+            <div class="how-num">3</div>
+            <h4>Download &amp; Share</h4>
+            <p>Export your PNG Scorecard or Silicon Pass with your X profile photo and badge seal.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+  
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
-</svg>
-        <span><strong>NAND Mini-Lab</strong> — drawn by hand, built for the browser.</span>
+        <svg width="30" height="19" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+          <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+        </svg>
+        <strong>NAND Mini-Lab</strong>
+        <span>— Learn TapeOut circuits by playing.</span>
       </div>
+
       <div class="footer-links">
-        <a href="index.html">Home</a>
         <a href="puzzles.html">Puzzles</a>
-        <a href="daily.html">Daily Puzzle</a>
+        <a href="sandbox.html">Sandbox</a>
+        <a href="daily.html">Daily</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="learn.html">Learn</a>
         <a href="silicon-pass.html">Silicon Pass</a>
-        <a href="notebook.html">My Notebook</a>
+        <a href="notebook.html">Notebook</a>
+        <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">tapeout.net</a>
       </div>
+
       <div class="footer-disclaimer">
-        <span>Independent community project by <strong>@Riyad_X1</strong>. Not an official TapeOut website.</span>
-        <span>Learn more about the protocol at <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">tapeout.net →</a></span>
+        <span>Independent community project by @Riyad_X1. Not an official TapeOut website.</span>
+        <span>Official TapeOut site: <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">https://tapeout.net</a></span>
       </div>
     </div>
   </footer>

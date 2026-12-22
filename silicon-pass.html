@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Silicon Pass ID Card Maker — NAND Mini-Lab</title>
-  <meta name="description" content="Create and download a collectible museum-style TapeOut Silicon Pass PNG right in your browser.">
+  <meta name="description" content="Create and download a museum-style TapeOut Silicon Pass PNG with your real X profile photo and Top 5 Quality Badge seal.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -15,9 +15,9 @@
     <div class="container nav-inner">
       <a href="index.html" class="brand" aria-label="NAND Mini-Lab Home">
         <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
-</svg>
+          <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+        </svg>
         <span class="brand-text">
           <span class="brand-title">NAND</span>
           <span class="brand-sub">Mini-Lab</span>
@@ -28,14 +28,16 @@
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="puzzles.html">Puzzles</a></li>
-          <li><a href="daily.html">Daily Puzzle</a></li>
+          <li><a href="sandbox.html">Sandbox</a></li>
+          <li><a href="daily.html">Daily</a></li>
+          <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="learn.html">Learn</a></li>
           <li><a href="silicon-pass.html" class="active">Silicon Pass</a></li>
-          <li><a href="notebook.html">My Notebook</a></li>
+          <li><a href="notebook.html">Notebook</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="puzzles.html" class="btn btn-primary btn-sm nav-cta-desktop">Start playing →</a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"/>
@@ -48,11 +50,14 @@
 
     <div class="mobile-drawer" id="mobileDrawer">
       <ul>
-        <li><a href="index.html"><span>Home</span><span>→</span></a></li>
-        <li><a href="puzzles.html"><span>Puzzles</span><span>→</span></a></li>
-        <li><a href="daily.html"><span>Daily Puzzle</span><span>→</span></a></li>
-        <li><a href="silicon-pass.html" class="active"><span>Silicon Pass</span><span>→</span></a></li>
-        <li><a href="notebook.html"><span>My Notebook</span><span>→</span></a></li>
+        <li><a href="index.html"><span>Home</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="puzzles.html"><span>Puzzles</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="sandbox.html"><span>Sandbox</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="daily.html"><span>Daily</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="leaderboard.html"><span>Leaderboard</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="learn.html"><span>Learn</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="silicon-pass.html" class="active"><span>Silicon Pass</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li><a href="notebook.html"><span>Notebook</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
       </ul>
     </div>
   </header>
@@ -63,23 +68,37 @@
       </nav>
 
       <section class="page-hero">
-        <span class="pill-badge">🪪 Collectible community keepsake</span>
+        <span class="pill-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="17" y2="14"/></svg> Collectible community keepsake</span>
         <h1>Silicon Pass <span class="accent">ID Card Maker</span></h1>
-        <p>Craft a quiet, museum-style community pass on off-white cardstock with thin gold borders and a stamped red wax seal. Preview updates live — ready to download as PNG.</p>
+        <p>Craft a museum-style community pass on off-white cardstock with thin gold borders, your real X profile picture, and a stamped red wax seal. If you hold a Top 5 Leaderboard rank, your Quality Badge stamps right onto the card.</p>
       </section>
 
       <div class="pass-layout">
         <form class="pass-form-card" id="siliconPassForm">
           <div class="pass-eyebrow">Create Your Pass</div>
           <h2 class="pass-form-title">Silicon Pass<br><em>ID Card Maker</em></h2>
-          <p class="pass-form-sub">Craft a collectible pass for the builders of the silicon age. Preview updates live — ready to download and share.</p>
+          <p class="pass-form-sub">Enter your X handle to automatically load your profile photo and check your live Top 5 Quality Badge.</p>
 
           <div class="field-group">
             <div class="field-label-row">
               <label for="passHandleInput">X Handle</label>
-              <span class="field-hint">Shown on your card</span>
+              <span class="field-hint">Auto-loads X profile photo</span>
             </div>
             <input type="text" id="passHandleInput" class="paper-input" value="@Riyad_X1" placeholder="@your_handle" maxlength="24" autocomplete="off">
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label>Portrait Photo</label>
+              <span class="field-hint" id="passPhotoStatus">Checking X avatar...</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" id="passReloadAvatarBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a8.5 8.5 0 1 1-2.2-9.5L23 10"/></svg> Load X Photo</button>
+              <label class="btn btn-sm file-upload-label">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><polyline points="7 9 12 4 17 9"/><path d="M4 20h16"/></svg> Upload Custom
+                <input type="file" id="passPhotoUpload" class="sr-only-input" accept="image/*">
+              </label>
+            </div>
           </div>
 
           <div class="field-group">
@@ -87,82 +106,74 @@
               <label for="passRoleSelect">Role</label>
               <span class="field-hint">Choose one</span>
             </div>
-            <select id="passRoleSelect" class="paper-select">
-              <option value="Miner">Miner</option>
+            <select id="passRoleSelect" class="paper-input">
+              <option value="Creator">Creator</option>
               <option value="Builder">Builder</option>
-              <option value="Creator" selected>Creator</option>
-              <option value="Community">Community</option>
+              <option value="Architect">Architect</option>
+              <option value="Explorer">Explorer</option>
+              <option value="Tinkerer">Tinkerer</option>
             </select>
             <div class="role-pills">
-              <button type="button" class="role-pill" data-role="Miner">⛏ Miner</button>
-              <button type="button" class="role-pill" data-role="Builder">🧱 Builder</button>
-              <button type="button" class="role-pill active" data-role="Creator">✏️ Creator</button>
-              <button type="button" class="role-pill" data-role="Community">🌐 Community</button>
+              <button type="button" class="role-pill active" data-role="Creator">Creator</button>
+              <button type="button" class="role-pill" data-role="Builder">Builder</button>
+              <button type="button" class="role-pill" data-role="Architect">Architect</button>
+              <button type="button" class="role-pill" data-role="Explorer">Explorer</button>
+              <button type="button" class="role-pill" data-role="Tinkerer">Tinkerer</button>
             </div>
           </div>
 
           <div class="field-group">
             <div class="field-label-row">
-              <label for="passDateInput">Joining Date</label>
-              <span class="field-hint">Printed on card</span>
+              <label for="passDateInput">Joined Date</label>
+              <span class="field-hint">YYYY-MM-DD</span>
             </div>
-            <input type="date" id="passDateInput" class="paper-input">
+            <input type="date" id="passDateInput" class="paper-input" value="2026-12-22">
           </div>
 
-          <div class="pass-btn-stack">
-            <button type="submit" class="btn btn-dark" style="width:100%;">Generate Pass ✦</button>
-            <div class="pass-secondary-row">
-              <button type="button" class="btn btn-sm" id="surprisePassBtn">⇄ Surprise me</button>
-              <button type="button" class="btn btn-sm" id="resetPassBtn">Reset</button>
-            </div>
+          <div class="btn-row" style="margin-top:18px;">
+            <button type="button" class="btn btn-primary" id="downloadPassBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M4 19h16"/></svg> Download PNG</button>
+            <button type="button" class="btn" id="copyPassBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Image</button>
+            <button type="button" class="btn btn-sm" id="randomizePassBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a8.5 8.5 0 1 1-2.2-9.5L23 10"/></svg> Stamp Style</button>
           </div>
-
-          <p class="privacy-note">
-            Your card is generated locally in your browser.<br>No sign-up, no wallet needed.
-          </p>
+          <p class="submit-status" id="passActionStatus"></p>
         </form>
 
-        <div class="pass-preview-col">
-          <div class="preview-header">
-            <span>LIVE PREVIEW</span>
-            <span>Horizontal · 86 × 54 mm</span>
+        <section class="pass-preview-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+            <span class="hand-note">live high-DPI 1720x1080 cardstock preview</span>
+            <span class="card-tag" id="passBadgeTag">COMMUNITY PASS</span>
           </div>
-
-          <div class="canvas-frame">
-            <canvas id="siliconPassCanvas" width="1720" height="1080" aria-label="Silicon Pass live preview card"></canvas>
-          </div>
-
-          <div class="pass-download-row">
-            <button type="button" class="btn btn-dark" id="downloadPassBtn">⬇ Download ID Card (PNG)</button>
-            <button type="button" class="btn" id="copyPassImgBtn">📋 Copy Image</button>
-          </div>
-
-          <p class="hand-note" id="passStatusNote" style="margin-top:14px;text-align:center;">
-            off-white cardstock, gold foil border &amp; red wax seal — ready to share!
-          </p>
-        </div>
+          <canvas id="siliconPassCanvas" width="1720" height="1080" style="width:100%;height:auto;border-radius:14px;display:block;border:1.5px solid var(--border-light);"></canvas>
+        </section>
       </div>
     </div>
   </main>
+  
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
-</svg>
-        <span><strong>NAND Mini-Lab</strong> — drawn by hand, built for the browser.</span>
+        <svg width="30" height="19" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+          <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+        </svg>
+        <strong>NAND Mini-Lab</strong>
+        <span>— Learn TapeOut circuits by playing.</span>
       </div>
+
       <div class="footer-links">
-        <a href="index.html">Home</a>
         <a href="puzzles.html">Puzzles</a>
-        <a href="daily.html">Daily Puzzle</a>
+        <a href="sandbox.html">Sandbox</a>
+        <a href="daily.html">Daily</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="learn.html">Learn</a>
         <a href="silicon-pass.html">Silicon Pass</a>
-        <a href="notebook.html">My Notebook</a>
+        <a href="notebook.html">Notebook</a>
+        <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">tapeout.net</a>
       </div>
+
       <div class="footer-disclaimer">
-        <span>Independent community project by <strong>@Riyad_X1</strong>. Not an official TapeOut website.</span>
-        <span>Learn more about the protocol at <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">tapeout.net →</a></span>
+        <span>Independent community project by @Riyad_X1. Not an official TapeOut website.</span>
+        <span>Official TapeOut site: <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">https://tapeout.net</a></span>
       </div>
     </div>
   </footer>
