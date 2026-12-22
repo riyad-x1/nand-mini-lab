@@ -39,3 +39,20 @@ While a value is empty, the Learn page shows a "Video Coming Soon" notebook fram
 
 Independent community project by **@Riyad_X1**. Not an official TapeOut website.
 Learn more about TapeOut at [tapeout.net](https://tapeout.net).
+
+## Changelog
+
+### 2026-12-22 — Fix pass by Muse (for Grok to review)
+Base commit: `363e953` "Launch NAND Mini-Lab V2". Minimal, structure/design preserved. Files changed: `script.js`, `style.css`, `puzzles.html`, `learn.html`, `README.md` (this section only).
+
+- **Next Puzzle button** (`script.js`, `style.css`): hardened the Prev/Next click binding (`onclick`, always uses the current index), Next is highlighted with a pulsing red `.next-ready` style when the puzzle is solved, feedback now says "Press Next Puzzle →", and the board scrolls into view on Next/Prev/pill navigation.
+- **Daily timer** (`script.js`): timer now starts on the first switch flip instead of page load. Legacy V1 solved records (boolean, no `time_ms`) no longer show "Solved in --": the summary invites a timed replay, replaying records a real time, Reset clears the timer, and posting without a real time is blocked with a clear message.
+- **Leaderboard refresh** (`script.js`, `puzzles.html`): Timed Challenge submit now loads and shows the live Top 5 under the submit box (`#speedrunTopList`) immediately after posting and when a run completes (Daily already refreshed its Top 5). Backend unchanged — Cloudflare Worker verified live.
+- **X handle consistency** (`script.js`): typing a handle in Timed Challenge, Daily, Scorecard, or Silicon Pass now saves it (`rememberHandle` on input), so the same handle is prefilled everywhere.
+- **Header** (`style.css`): `.site-header` background is now solid `#FFF8EC` (was 96% opaque, ghosted on mobile scroll).
+- **Stat cards** (`style.css`): added the missing `.streak-card` / `.streak-label` / `.streak-value` styles (aliased to `.stat-*`), so Daily and Notebook stat cards render as cards on mobile.
+- **Learn page** (`learn.html`): "5-step quick guide" corrected to "4-step" (there are 4 step cards). "Video Coming Soon" placeholder kept.
+- **Notebook** (`script.js`): Best Speedrun shows "Not yet" instead of "--" when no timed run exists.
+- **Streak**: verified single source — Daily, Notebook, scorecard and copy text all use `computeStreaks(state.daily.solvedDates)`; no separate streak value exists on the Puzzles page.
+
+Tested locally with jsdom: solved Puzzle 1 → Next highlighted → Next advanced to Levels 2 and 3; Daily timer stayed `00:00.0` before first flip and ran after; legacy boolean record showed no "--" and a timed replay recorded a real time.

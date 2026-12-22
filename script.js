@@ -1159,7 +1159,7 @@
       bar: $("speedrunBar"), clock: $("speedrunClock"), meta: $("speedrunRunMeta"), restart: $("restartSpeedrunBtn"),
       openSubmit: $("openSubmitPanelBtn"), submitBox: $("speedrunSubmitBox"), submitSummary: $("speedrunSubmitSummary"),
       handle: $("speedrunHandleInput"), submitBtn: $("submitSpeedrunBtn"), submitStatus: $("speedrunSubmitStatus"),
-      copyText: $("copyScorecardBtn")
+      copyText: $("copyScorecardBtn"), topList: $("speedrunTopList")
     };
 
     function isSolvedNow(p) {
@@ -1189,7 +1189,7 @@
       const L = list();
       if (els.pills) {
         els.pills.innerHTML = L.map((p, i) => `<button type="button" class="puzzle-pill ${i === currentIndex ? "active" : ""} ${isSolvedNow(p) ? "solved" : ""}" data-idx="${i}" aria-label="Level ${p.id}: ${esc(p.title)}">${p.id}</button>`).join("");
-        els.pills.querySelectorAll(".puzzle-pill").forEach((b) => b.addEventListener("click", () => goTo(Number(b.getAttribute("data-idx")))));
+        els.pills.querySelectorAll(".puzzle-pill").forEach((b) => b.addEventListener("click", () => goTo(Number(b.getAttribute("data-idx")), true)));
       }
       const count = L.filter(isSolvedNow).length;
       if (els.progressText) els.progressText.textContent = `${count} / ${L.length} solved`;
@@ -1208,7 +1208,7 @@
       renderBoard(true);
     }
 
-    function goTo(i) {
+    function goTo(i, scroll) {
       const L = list();
       currentIndex = Math.max(0, Math.min(L.length - 1, i));
       sw = L[currentIndex].initial.slice();
@@ -1216,6 +1216,7 @@
       countedThisVisit = false;
       if (els.hint) { els.hint.classList.remove("visible"); els.hint.textContent = ""; }
       renderAll();
+      if (scroll && stage) stage.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function renderBoard(fromToggle) {
@@ -1248,7 +1249,7 @@
         const outText = p.outputs ? p.outputs.map((o) => `${o.name} = ${result.outs[o.name]}`).join(", ") : `Bulb = ${result.outs.Bulb}`;
         if (solved) {
           els.feedback.className = "feedback-banner visible success";
-          els.feedback.innerHTML = `<span class="red-pencil-tick">${svgIcon(ICONS.check)}</span> <span class="feedback-msg">Solved! ${esc(outText)}. ${currentIndex < list().length - 1 ? "Nice work - try the next level." : "You finished this chapter!"}</span>`;
+          els.feedback.innerHTML = `<span class="red-pencil-tick">${svgIcon(ICONS.check)}</span> <span class="feedback-msg">Solved! ${esc(outText)}. ${currentIndex < list().length - 1 ? "Press Next Puzzle \u2192" : "You finished this chapter!"}</span>`;
         } else if (fromToggle) {
           els.feedback.className = "feedback-banner visible try-again";
           els.feedback.innerHTML = `<span class="feedback-msg">Not yet: ${esc(outText)}. Keep tracing the wires!</span>`;
@@ -1259,6 +1260,11 @@
           els.feedback.className = "feedback-banner";
           els.feedback.innerHTML = "";
         }
+      }
+      if (els.next) {
+        const hasNext = currentIndex < list().length - 1;
+        els.next.disabled = !hasNext;
+        els.next.classList.toggle("next-ready", Boolean(solved && hasNext));
       }
       renderPills();
     }
@@ -1279,6 +1285,7 @@
       if (els.submitBox) els.submitBox.style.display = "";
       if (els.submitSummary) els.submitSummary.textContent = `${plural(L.length, "puzzle")} solved in ${formatTime(runElapsed)} - enter your X handle to post.`;
       if (els.handle && !els.handle.value && state.handle) els.handle.value = "@" + state.handle;
+      loadSpeedrunTop();
     }
 
     function renderRunBar() {
@@ -1325,8 +1332,8 @@
     if (els.ch2) els.ch2.addEventListener("click", () => switchChapter(2));
     if (els.normal) els.normal.addEventListener("click", () => switchMode(false));
     if (els.timedBtn) els.timedBtn.addEventListener("click", () => switchMode(true));
-    if (els.prev) els.prev.addEventListener("click", () => goTo(currentIndex - 1));
-    if (els.next) els.next.addEventListener("click", () => goTo(currentIndex + 1));
+    if (els.prev) els.prev.onclick = () => goTo(currentIndex - 1, true);
+    if (els.next) els.next.onclick = () => { if (currentIndex < list().length - 1) goTo(currentIndex + 1, true); };
     if (els.reset) els.reset.addEventListener("click", () => {
       sw = list()[currentIndex].initial.slice();
       mem = { q: 0, nq: 1 };
@@ -1348,6 +1355,14 @@
       if (els.submitBox) els.submitBox.style.display = "";
     });
 
+    function loadSpeedrunTop() {
+      if (!els.topList) return;
+      els.topList.innerHTML = '<div class="lb-empty" style="padding:12px;">Loading live top 5...</div>';
+      apiLeaderboard(boardName()).then((data) => {
+        const rows = (data.leaderboard || []).slice(0, 5);
+        els.topList.innerHTML = rows.length ? rows.map((r) => lbRowHTML(r, true)).join("") : '<div class="lb-empty" style="padding:12px;">No times yet - be the first!</div>';
+      }).catch(() => { els.topList.innerHTML = '<div class="lb-empty" style="padding:12px;">Board is resting - tap Post Score again or check the Leaderboard page.</div>'; });
+    }
     if (els.submitBtn) els.submitBtn.addEventListener("click", async () => {
       const h = cleanHandle(els.handle && els.handle.value);
       if (!isValidHandle(h)) {
@@ -1367,6 +1382,7 @@
         saveRank(payload.board, "all", res.rank);
         const badge = res.quality_badge ? ` You hold the #${res.rank} ${res.quality_badge.title} badge!` : "";
         setStatus(els.submitStatus, `${res.improved ? "Score posted!" : "Your earlier best run still stands."} Global rank: #${res.rank}.${badge}`, "ok");
+        loadSpeedrunTop();
       } catch (e) {
         setStatus(els.submitStatus, "Could not post: " + e.message, "err");
       } finally {
@@ -1390,6 +1406,7 @@
       flashButton(els.copyText, ok ? "Copied!" : "Copy failed");
     });
 
+    if (els.handle) els.handle.addEventListener("input", () => rememberHandle(els.handle.value));
     if (timed) startRun();
     goTo(currentIndex);
   }
@@ -1459,13 +1476,14 @@
     let state = loadState();
     let sw = puzzle.initial.slice();
     let mem = { q: 0, nq: 1 };
-    let startedAt = Date.now();
+    let startedAt = null;
     let elapsed = 0;
     let timer = null;
     let solvedNow = Boolean(state.daily.solvedDates[todayKey]);
 
     const saved = state.daily.solvedDates[todayKey];
-    if (saved && typeof saved === "object" && saved.time_ms) elapsed = saved.time_ms;
+    let hasRecordedTime = Boolean(saved && typeof saved === "object" && saved.time_ms > 0);
+    if (hasRecordedTime) elapsed = saved.time_ms;
 
     const els = {
       date: $("dailyDateLabel"), cur: $("dailyStreakCurrent"), best: $("dailyStreakBest"),
@@ -1477,11 +1495,18 @@
     };
 
     function tick() {
-      if (solvedNow) return;
+      if (startedAt == null) return;
       elapsed = Date.now() - startedAt;
       if (els.timer) els.timer.textContent = formatTime(elapsed);
     }
-    if (!solvedNow) timer = setInterval(tick, 100);
+    function startTimerOnFirstFlip() {
+      if (startedAt != null || hasRecordedTime) return;
+      startedAt = Date.now();
+      elapsed = 0;
+      if (timer) clearInterval(timer);
+      timer = setInterval(tick, 100);
+      tick();
+    }
     if (els.timer) els.timer.textContent = formatTime(elapsed);
 
     function updateStreaks() {
@@ -1500,24 +1525,30 @@
       const res = evalPuzzle(puzzle, sw, puzzle.stateful ? mem : null);
       stage.innerHTML = renderPuzzleSVG(puzzle, sw, res);
       stage.querySelectorAll(".svg-switch-group").forEach((el) => {
-        const t = () => { sw[Number(el.getAttribute("data-switch-idx"))] ^= 1; render(true); };
+        const t = () => { startTimerOnFirstFlip(); sw[Number(el.getAttribute("data-switch-idx"))] ^= 1; render(true); };
         el.addEventListener("click", t);
         el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
       });
       if (els.switches) {
         els.switches.innerHTML = puzzle.switches.map((name, i) => `<button type="button" class="switch-toggle-btn ${sw[i] ? "is-on" : ""}" data-sw="${i}"><span class="switch-dot"></span> ${esc(name)} = ${sw[i] ? 1 : 0}</button>`).join("");
         els.switches.querySelectorAll("[data-sw]").forEach((b) => b.addEventListener("click", () => {
+          startTimerOnFirstFlip();
           sw[Number(b.getAttribute("data-sw"))] ^= 1;
           render(true);
         }));
       }
       const solved = puzzleSolved(puzzle, sw, res);
-      if (solved && !solvedNow) {
+      if (solved && (!solvedNow || (!hasRecordedTime && startedAt != null))) {
         solvedNow = true;
-        elapsed = Date.now() - startedAt;
-        if (timer) clearInterval(timer);
+        elapsed = startedAt != null ? Date.now() - startedAt : elapsed;
+        if (timer) { clearInterval(timer); timer = null; }
         if (els.timer) els.timer.textContent = formatTime(elapsed);
-        state.daily.solvedDates[todayKey] = { time_ms: Math.round(elapsed), switches: sw.slice() };
+        if (elapsed > 0) {
+          state.daily.solvedDates[todayKey] = { time_ms: Math.round(elapsed), switches: sw.slice() };
+          hasRecordedTime = true;
+        } else if (!state.daily.solvedDates[todayKey]) {
+          state.daily.solvedDates[todayKey] = { switches: sw.slice() };
+        }
         saveState(state);
         updateStreaks();
       }
@@ -1525,7 +1556,7 @@
         els.box.style.display = "";
         const rec = state.daily.solvedDates[todayKey];
         const t = rec && typeof rec === "object" ? rec.time_ms : elapsed;
-        if (els.summary) els.summary.textContent = `Solved in ${formatTime(t)}. Post your time with your X handle.`;
+        if (els.summary) els.summary.textContent = t > 0 ? `Solved in ${formatTime(t)}. Post your time with your X handle.` : "Solved! Flip the switches to time a replay, then post your time with your X handle.";
         if (els.handle && !els.handle.value && state.handle) els.handle.value = "@" + state.handle;
       }
       if (els.feedback) {
@@ -1552,7 +1583,7 @@
       els.hint.classList.toggle("visible", show);
       els.hint.textContent = show ? "Hint: " + puzzle.hint : "";
     });
-    if (els.reset) els.reset.addEventListener("click", () => { sw = puzzle.initial.slice(); render(false); });
+    if (els.reset) els.reset.addEventListener("click", () => { sw = puzzle.initial.slice(); if (!hasRecordedTime) { startedAt = null; elapsed = 0; if (timer) { clearInterval(timer); timer = null; } if (els.timer) els.timer.textContent = formatTime(0); } render(false); });
 
     function shareText() {
       const s = computeStreaks(state.daily.solvedDates);
@@ -1577,7 +1608,8 @@
       if (!isValidHandle(h)) { setStatus(els.status, "Please enter a valid X handle (1-15 letters, numbers or _).", "err"); return; }
       if (!solvedNow) { setStatus(els.status, "Solve today's circuit first.", "err"); return; }
       const rec = state.daily.solvedDates[todayKey];
-      const t = rec && typeof rec === "object" ? rec.time_ms : elapsed;
+      const t = rec && typeof rec === "object" && rec.time_ms > 0 ? rec.time_ms : elapsed;
+      if (!(t > 0)) { setStatus(els.status, "Flip the switches to time a replay first, then post your time.", "err"); return; }
       els.submit.disabled = true;
       setStatus(els.status, "Posting your time...");
       try {
@@ -1604,6 +1636,7 @@
       });
     }
 
+    if (els.handle) els.handle.addEventListener("input", () => rememberHandle(els.handle.value));
     updateStreaks();
     render(false);
     loadTop5();
@@ -2103,7 +2136,7 @@
 
     if (handleInput) {
       let t = null;
-      handleInput.addEventListener("input", () => { uploaded = null; clearTimeout(t); t = setTimeout(() => refresh(true), 600); });
+      handleInput.addEventListener("input", () => { uploaded = null; rememberHandle(handleInput.value); clearTimeout(t); t = setTimeout(() => refresh(true), 600); });
     }
     const refreshBtn = $("scorecardRefreshBtn");
     if (refreshBtn) refreshBtn.addEventListener("click", () => { uploaded = null; refresh(true); });
@@ -2399,7 +2432,7 @@
 
     if (form) form.addEventListener("submit", (e) => e.preventDefault());
     let debounce = null;
-    if (handleInput) handleInput.addEventListener("input", () => { uploaded = null; clearTimeout(debounce); debounce = setTimeout(loadAvatarAndBadge, 650); });
+    if (handleInput) handleInput.addEventListener("input", () => { uploaded = null; rememberHandle(handleInput.value); clearTimeout(debounce); debounce = setTimeout(loadAvatarAndBadge, 650); });
     if (reloadBtn) reloadBtn.addEventListener("click", () => {
       uploaded = null;
       const h = cleanHandle(handleInput && handleInput.value).toLowerCase();
@@ -2468,7 +2501,7 @@
     set("nbCh2Count", ch2 + " / 6");
     set("nbDailyStreak", plural(streaks.current, "day"));
     const bests = [state.speedrun.ch1.bestMs, state.speedrun.ch2.bestMs].filter((v) => v != null);
-    set("nbBestSpeed", bests.length ? formatTime(Math.min.apply(null, bests)) : "--");
+    set("nbBestSpeed", bests.length ? formatTime(Math.min.apply(null, bests)) : "Not yet");
 
     const badges = [
       { kind: "spark", title: "First Spark", desc: "Solve your first puzzle.", unlocked: ch1 + ch2 > 0 || Object.keys(state.daily.solvedDates).length > 0 },
