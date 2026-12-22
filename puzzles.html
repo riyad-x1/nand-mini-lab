@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8 Logic Puzzles — NAND Mini-Lab</title>
+  <meta name="description" content="Solve 8 interactive NAND gate logic puzzles from single NAND to 4-NAND XOR and copy your scorecard for X.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="puzzles">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="NAND Mini-Lab Home">
+        <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+</svg>
+        <span class="brand-text">
+          <span class="brand-title">NAND</span>
+          <span class="brand-sub">Mini-Lab</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="puzzles.html" class="active">Puzzles</a></li>
+          <li><a href="daily.html">Daily Puzzle</a></li>
+          <li><a href="silicon-pass.html">Silicon Pass</a></li>
+          <li><a href="notebook.html">My Notebook</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="puzzles.html" class="btn btn-primary btn-sm nav-cta-desktop">Start playing →</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="index.html"><span>Home</span><span>→</span></a></li>
+        <li><a href="puzzles.html" class="active"><span>Puzzles</span><span>→</span></a></li>
+        <li><a href="daily.html"><span>Daily Puzzle</span><span>→</span></a></li>
+        <li><a href="silicon-pass.html"><span>Silicon Pass</span><span>→</span></a></li>
+        <li><a href="notebook.html"><span>My Notebook</span><span>→</span></a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <span>Puzzles</span>
+      </nav>
+
+      <section class="page-hero">
+        <span class="pill-badge">✏️ Step-by-step circuit workbook</span>
+        <h1>8 Interactive <span class="accent">NAND</span> Puzzles</h1>
+        <p>Click any switch right on the graph paper (or use the toggle buttons) to trace how electricity flows through NAND gates. Progress saves automatically in your browser.</p>
+      </section>
+
+      <div class="puzzle-nav-bar">
+        <div class="puzzle-pills" id="puzzlePills"></div>
+        <div class="progress-summary">
+          <span id="puzzleProgressText">0 / 8 solved</span>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="puzzleProgressFill"></div></div>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <aside class="sidebar-card">
+          <div class="puzzle-badge-row">
+            <span class="level-tag" id="puzzleLevelTag">PUZZLE 1 OF 8</span>
+            <span class="diff-tag" id="puzzleDiffTag">Easy</span>
+          </div>
+          <h2 id="puzzleTitle">Meet the NAND Gate</h2>
+          <p class="sidebar-desc" id="puzzleDesc"></p>
+
+          <div class="goal-box">
+            <div class="goal-box-title">💡 Goal</div>
+            <p id="puzzleGoal"></p>
+          </div>
+
+          <div class="truth-table-wrap">
+            <div class="truth-table-title">✏️ Remember (Truth Table)</div>
+            <div id="puzzleTruthTable"></div>
+          </div>
+
+          <button type="button" class="btn btn-sm" id="toggleHintBtn" style="width:100%;">💡 Need a hint?</button>
+          <div class="hint-box" id="puzzleHintBox"></div>
+        </aside>
+
+        <section class="board-card">
+          <div class="tape-strip beige corner"></div>
+          <div class="board-top-bar">
+            <span class="hand-note">my circuit — click a switch to flip it! →</span>
+            <span class="hand-note red">red wire = ON (1)</span>
+          </div>
+
+          <div class="circuit-stage" id="puzzleCircuitStage"></div>
+
+          <div class="board-controls-bar">
+            <div class="switch-btn-group" id="puzzleSwitchBtns"></div>
+            <div class="bulb-status-pill" id="puzzleBulbPill">💡 Bulb is ON right now</div>
+          </div>
+
+          <div class="board-action-row">
+            <div class="action-left">
+              <button type="button" class="btn btn-sage" id="checkCircuitBtn">✓ Check my circuit</button>
+              <button type="button" class="btn" id="resetCircuitBtn">↺ Reset</button>
+            </div>
+            <div class="action-left">
+              <button type="button" class="btn btn-sm" id="prevPuzzleBtn">← Prev</button>
+              <button type="button" class="btn btn-sm" id="nextPuzzleBtn">Next →</button>
+            </div>
+          </div>
+
+          <div class="feedback-banner" id="puzzleFeedback" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="scorecard-panel">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+          <div>
+            <h2 style="font-family:var(--font-display);margin:0 0 4px;">Your NAND Scorecard</h2>
+            <p id="scorecardSummary" style="margin:0;color:var(--ink-soft);"></p>
+          </div>
+          <button type="button" class="btn btn-primary" id="copyScorecardBtn">Copy Scorecard for X</button>
+        </div>
+        <div class="scorecard-grid" id="scorecardGrid"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+</svg>
+        <span><strong>NAND Mini-Lab</strong> — drawn by hand, built for the browser.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="puzzles.html">Puzzles</a>
+        <a href="daily.html">Daily Puzzle</a>
+        <a href="silicon-pass.html">Silicon Pass</a>
+        <a href="notebook.html">My Notebook</a>
+      </div>
+      <div class="footer-disclaimer">
+        <span>Independent community project by <strong>@Riyad_X1</strong>. Not an official TapeOut website.</span>
+        <span>Learn more about the protocol at <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">tapeout.net →</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

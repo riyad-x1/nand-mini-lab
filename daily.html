@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Puzzle — NAND Mini-Lab</title>
+  <meta name="description" content="One deterministic NAND circuit puzzle every day with local streak tracking and Wordle-style shareable results.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="daily">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="NAND Mini-Lab Home">
+        <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+</svg>
+        <span class="brand-text">
+          <span class="brand-title">NAND</span>
+          <span class="brand-sub">Mini-Lab</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="puzzles.html">Puzzles</a></li>
+          <li><a href="daily.html" class="active">Daily Puzzle</a></li>
+          <li><a href="silicon-pass.html">Silicon Pass</a></li>
+          <li><a href="notebook.html">My Notebook</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="puzzles.html" class="btn btn-primary btn-sm nav-cta-desktop">Start playing →</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="index.html"><span>Home</span><span>→</span></a></li>
+        <li><a href="puzzles.html"><span>Puzzles</span><span>→</span></a></li>
+        <li><a href="daily.html" class="active"><span>Daily Puzzle</span><span>→</span></a></li>
+        <li><a href="silicon-pass.html"><span>Silicon Pass</span><span>→</span></a></li>
+        <li><a href="notebook.html"><span>My Notebook</span><span>→</span></a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <span>Daily Puzzle</span>
+      </nav>
+
+      <section class="page-hero">
+        <span class="pill-badge" id="dailyDateBadge">DAILY #1</span>
+        <h1>Today's <span class="accent">Daily</span> Circuit</h1>
+        <p>Every calendar day unlocks one shared NAND puzzle — no server, no account. Solve it to keep your notebook streak alive and copy your Wordle-style result.</p>
+      </section>
+
+      <div class="streak-row">
+        <div class="stat-card">
+          <div class="stat-label">Current Streak</div>
+          <div class="stat-value"><span class="accent" id="dailyCurrentStreak">0</span> days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Best Streak</div>
+          <div class="stat-value"><span id="dailyBestStreak">0</span> days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Dailies Solved</div>
+          <div class="stat-value" id="dailyTotalSolved">0</div>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <aside class="sidebar-card">
+          <div class="puzzle-badge-row">
+            <span class="level-tag">TODAY'S CHALLENGE</span>
+            <span class="diff-tag">Daily</span>
+          </div>
+          <h2 id="dailyTitle">Daily Circuit</h2>
+          <p class="sidebar-desc">Flip the switches on the board until the light bulb matches today's target, then press <strong>Check my circuit</strong>.</p>
+
+          <div class="goal-box">
+            <div class="goal-box-title">🎯 Today's Goal</div>
+            <p id="dailyGoal"></p>
+          </div>
+
+          <button type="button" class="btn btn-sm" id="dailyHintBtn" style="width:100%;">💡 Show Hint</button>
+          <div class="hint-box" id="dailyHintBox"></div>
+
+          <div id="dailyShareWrap" style="display:none;margin-top:18px;">
+            <div style="font-family:var(--font-display);font-weight:700;margin-bottom:4px;">Share your result</div>
+            <div class="share-preview-box" id="dailySharePreview"></div>
+            <button type="button" class="btn btn-primary btn-sm" id="dailyShareCopyBtn" style="width:100%;">Copy Result for X</button>
+          </div>
+        </aside>
+
+        <section class="board-card">
+          <div class="tape-strip corner"></div>
+          <div class="board-top-bar">
+            <span class="hand-note">today's circuit — give it a try! →</span>
+            <span class="hand-note red">red wire = ON (1)</span>
+          </div>
+
+          <div class="circuit-stage" id="dailyCircuitStage"></div>
+
+          <div class="board-controls-bar">
+            <div class="switch-btn-group" id="dailySwitchBtns"></div>
+            <div class="bulb-status-pill" id="dailyBulbPill">💡 Bulb</div>
+          </div>
+
+          <div class="board-action-row">
+            <div class="action-left">
+              <button type="button" class="btn btn-sage" id="dailyCheckBtn">✓ Check my circuit</button>
+              <button type="button" class="btn" id="dailyResetBtn">↺ Reset</button>
+            </div>
+            <a href="puzzles.html" class="btn btn-sm">Practice all 8 puzzles →</a>
+          </div>
+
+          <div class="feedback-banner" id="dailyFeedback" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+</svg>
+        <span><strong>NAND Mini-Lab</strong> — drawn by hand, built for the browser.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="puzzles.html">Puzzles</a>
+        <a href="daily.html">Daily Puzzle</a>
+        <a href="silicon-pass.html">Silicon Pass</a>
+        <a href="notebook.html">My Notebook</a>
+      </div>
+      <div class="footer-disclaimer">
+        <span>Independent community project by <strong>@Riyad_X1</strong>. Not an official TapeOut website.</span>
+        <span>Learn more about the protocol at <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">tapeout.net →</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silicon Pass ID Card Maker — NAND Mini-Lab</title>
+  <meta name="description" content="Create and download a collectible museum-style TapeOut Silicon Pass PNG right in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="silicon-pass">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="NAND Mini-Lab Home">
+        <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+</svg>
+        <span class="brand-text">
+          <span class="brand-title">NAND</span>
+          <span class="brand-sub">Mini-Lab</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="puzzles.html">Puzzles</a></li>
+          <li><a href="daily.html">Daily Puzzle</a></li>
+          <li><a href="silicon-pass.html" class="active">Silicon Pass</a></li>
+          <li><a href="notebook.html">My Notebook</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="puzzles.html" class="btn btn-primary btn-sm nav-cta-desktop">Start playing →</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="index.html"><span>Home</span><span>→</span></a></li>
+        <li><a href="puzzles.html"><span>Puzzles</span><span>→</span></a></li>
+        <li><a href="daily.html"><span>Daily Puzzle</span><span>→</span></a></li>
+        <li><a href="silicon-pass.html" class="active"><span>Silicon Pass</span><span>→</span></a></li>
+        <li><a href="notebook.html"><span>My Notebook</span><span>→</span></a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <span>Silicon Pass</span>
+      </nav>
+
+      <section class="page-hero">
+        <span class="pill-badge">🪪 Collectible community keepsake</span>
+        <h1>Silicon Pass <span class="accent">ID Card Maker</span></h1>
+        <p>Craft a quiet, museum-style community pass on off-white cardstock with thin gold borders and a stamped red wax seal. Preview updates live — ready to download as PNG.</p>
+      </section>
+
+      <div class="pass-layout">
+        <form class="pass-form-card" id="siliconPassForm">
+          <div class="pass-eyebrow">Create Your Pass</div>
+          <h2 class="pass-form-title">Silicon Pass<br><em>ID Card Maker</em></h2>
+          <p class="pass-form-sub">Craft a collectible pass for the builders of the silicon age. Preview updates live — ready to download and share.</p>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="passHandleInput">X Handle</label>
+              <span class="field-hint">Shown on your card</span>
+            </div>
+            <input type="text" id="passHandleInput" class="paper-input" value="@Riyad_X1" placeholder="@your_handle" maxlength="24" autocomplete="off">
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="passRoleSelect">Role</label>
+              <span class="field-hint">Choose one</span>
+            </div>
+            <select id="passRoleSelect" class="paper-select">
+              <option value="Miner">Miner</option>
+              <option value="Builder">Builder</option>
+              <option value="Creator" selected>Creator</option>
+              <option value="Community">Community</option>
+            </select>
+            <div class="role-pills">
+              <button type="button" class="role-pill" data-role="Miner">⛏ Miner</button>
+              <button type="button" class="role-pill" data-role="Builder">🧱 Builder</button>
+              <button type="button" class="role-pill active" data-role="Creator">✏️ Creator</button>
+              <button type="button" class="role-pill" data-role="Community">🌐 Community</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="passDateInput">Joining Date</label>
+              <span class="field-hint">Printed on card</span>
+            </div>
+            <input type="date" id="passDateInput" class="paper-input">
+          </div>
+
+          <div class="pass-btn-stack">
+            <button type="submit" class="btn btn-dark" style="width:100%;">Generate Pass ✦</button>
+            <div class="pass-secondary-row">
+              <button type="button" class="btn btn-sm" id="surprisePassBtn">⇄ Surprise me</button>
+              <button type="button" class="btn btn-sm" id="resetPassBtn">Reset</button>
+            </div>
+          </div>
+
+          <p class="privacy-note">
+            Your card is generated locally in your browser.<br>No sign-up, no wallet needed.
+          </p>
+        </form>
+
+        <div class="pass-preview-col">
+          <div class="preview-header">
+            <span>LIVE PREVIEW</span>
+            <span>Horizontal · 86 × 54 mm</span>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="siliconPassCanvas" width="1720" height="1080" aria-label="Silicon Pass live preview card"></canvas>
+          </div>
+
+          <div class="pass-download-row">
+            <button type="button" class="btn btn-dark" id="downloadPassBtn">⬇ Download ID Card (PNG)</button>
+            <button type="button" class="btn" id="copyPassImgBtn">📋 Copy Image</button>
+          </div>
+
+          <p class="hand-note" id="passStatusNote" style="margin-top:14px;text-align:center;">
+            off-white cardstock, gold foil border &amp; red wax seal — ready to share!
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+</svg>
+        <span><strong>NAND Mini-Lab</strong> — drawn by hand, built for the browser.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="puzzles.html">Puzzles</a>
+        <a href="daily.html">Daily Puzzle</a>
+        <a href="silicon-pass.html">Silicon Pass</a>
+        <a href="notebook.html">My Notebook</a>
+      </div>
+      <div class="footer-disclaimer">
+        <span>Independent community project by <strong>@Riyad_X1</strong>. Not an official TapeOut website.</span>
+        <span>Learn more about the protocol at <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">tapeout.net →</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

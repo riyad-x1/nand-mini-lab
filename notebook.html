@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notebook — NAND Mini-Lab</title>
+  <meta name="description" content="Your personal NAND Mini-Lab progress, daily streak, earned badges, and Silicon Pass preview stored locally in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="notebook">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="NAND Mini-Lab Home">
+        <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+</svg>
+        <span class="brand-text">
+          <span class="brand-title">NAND</span>
+          <span class="brand-sub">Mini-Lab</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="puzzles.html">Puzzles</a></li>
+          <li><a href="daily.html">Daily Puzzle</a></li>
+          <li><a href="silicon-pass.html">Silicon Pass</a></li>
+          <li><a href="notebook.html" class="active">My Notebook</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="puzzles.html" class="btn btn-primary btn-sm nav-cta-desktop">Start playing →</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="index.html"><span>Home</span><span>→</span></a></li>
+        <li><a href="puzzles.html"><span>Puzzles</span><span>→</span></a></li>
+        <li><a href="daily.html"><span>Daily Puzzle</span><span>→</span></a></li>
+        <li><a href="silicon-pass.html"><span>Silicon Pass</span><span>→</span></a></li>
+        <li><a href="notebook.html" class="active"><span>My Notebook</span><span>→</span></a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <span>My Notebook</span>
+      </nav>
+
+      <section class="page-hero">
+        <span class="pill-badge">📓 Stored locally in your browser</span>
+        <h1>My <span class="accent">Notebook</span></h1>
+        <p>Everything you solve and stamp lives right here in your browser — no account, no login, and no wallet connection required.</p>
+      </section>
+
+      <div class="streak-row">
+        <div class="stat-card">
+          <div class="stat-label">Puzzles Solved</div>
+          <div class="stat-value"><span class="accent" id="nbPuzzlesStat">0 / 8</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Daily Streak</div>
+          <div class="stat-value" id="nbStreakStat">0 days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Badges Earned</div>
+          <div class="stat-value" id="nbBadgesStat">0 / 5</div>
+        </div>
+      </div>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-family:var(--font-display);margin:0 0 14px;">Notebook Badges</h2>
+        <div class="badges-grid" id="notebookBadgesGrid"></div>
+      </section>
+
+      <div class="notebook-two-col">
+        <section class="notebook-panel">
+          <h2>Puzzle Progress</h2>
+          <ul class="puzzle-checklist" id="nbPuzzleChecklist"></ul>
+        </section>
+
+        <section class="notebook-panel">
+          <h2>Your Silicon Pass</h2>
+          <div id="nbPassPreviewWrap">
+            <div class="empty-pass-sketch">
+              <p class="hand-note" style="margin:0 0 12px;">No Silicon Pass stamped yet!</p>
+              <p style="font-size:0.92rem;color:var(--ink-soft);margin:0 0 18px;">Create your museum-style community pass with a red wax seal and it will appear right here.</p>
+              <a href="silicon-pass.html" class="btn btn-primary btn-sm">Make Silicon Pass →</a>
+            </div>
+          </div>
+
+          <div style="margin-top:26px;padding-top:16px;border-top:1.5px dashed var(--border-light);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <span style="font-size:0.86rem;color:var(--ink-faint);">Want a fresh notebook?</span>
+            <button type="button" class="btn btn-sm" id="resetNotebookBtn">Reset local progress</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 7 L59 33 L59 7 L5 33 Z" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="32" cy="20" r="3.4" fill="#D64541"/>
+</svg>
+        <span><strong>NAND Mini-Lab</strong> — drawn by hand, built for the browser.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="puzzles.html">Puzzles</a>
+        <a href="daily.html">Daily Puzzle</a>
+        <a href="silicon-pass.html">Silicon Pass</a>
+        <a href="notebook.html">My Notebook</a>
+      </div>
+      <div class="footer-disclaimer">
+        <span>Independent community project by <strong>@Riyad_X1</strong>. Not an official TapeOut website.</span>
+        <span>Learn more about the protocol at <a href="https://tapeout.net" target="_blank" rel="noopener noreferrer">tapeout.net →</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
