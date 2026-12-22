@@ -56,3 +56,13 @@ Base commit: `363e953` "Launch NAND Mini-Lab V2". Minimal, structure/design pres
 - **Streak**: verified single source — Daily, Notebook, scorecard and copy text all use `computeStreaks(state.daily.solvedDates)`; no separate streak value exists on the Puzzles page.
 
 Tested locally with jsdom: solved Puzzle 1 → Next highlighted → Next advanced to Levels 2 and 3; Daily timer stayed `00:00.0` before first flip and ran after; legacy boolean record showed no "--" and a timed replay recorded a real time.
+
+### 2026-12-22 — Second fix: Puzzle 8 / chapter-end Next button (for Grok to review)
+Base commit: `9348aaa`. File changed: `script.js` only (plus this README section).
+
+- **Root cause**: Puzzle 8 ("Final Boss: XOR") is the last puzzle of Chapter 1, and the Next button was hard-disabled on the last puzzle of a chapter with no completion flow — solving #8 left a dead, greyed-out "Next Puzzle" button even though Chapter 2 exists. This was the exact problem Riyad reported.
+- **Fix** (`script.js`, puzzles page only): Next is never a dead button in normal mode. On the last Chapter 1 puzzle it becomes **"Next Chapter →"** and opens Chapter 2 Level 1; feedback says "Chapter 1 complete — all 8 solved! Press Next Chapter → for Chapter 2: Chip Logic." On the last Chapter 2 puzzle it becomes **"Finish: Get Scorecard →"** and opens the PNG scorecard modal. Previous on Chapter 2 Level 1 goes back to Chapter 1 Puzzle 8.
+- **Timed Challenge**: on the last puzzle, Next shows "Finish All N First" (disabled) until the run is complete, then "Post Your Score →" scrolls to the submit box and focuses the handle field.
+- Design/structure unchanged; no other pages touched.
+
+Tested with jsdom full playthrough: solved Chapter 1 Levels 1→8 clicking Next each time (Level 8 → "Next Chapter" → Chapter 2 Level 1), continued Chapter 2 Levels 1→5, solved Level 6 SR-Latch (set then hold) → "Finish: Get Scorecard" opened the scorecard modal. Timed mode at Puzzle 8 verified separately.

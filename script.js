@@ -1249,7 +1249,13 @@
         const outText = p.outputs ? p.outputs.map((o) => `${o.name} = ${result.outs[o.name]}`).join(", ") : `Bulb = ${result.outs.Bulb}`;
         if (solved) {
           els.feedback.className = "feedback-banner visible success";
-          els.feedback.innerHTML = `<span class="red-pencil-tick">${svgIcon(ICONS.check)}</span> <span class="feedback-msg">Solved! ${esc(outText)}. ${currentIndex < list().length - 1 ? "Press Next Puzzle \u2192" : "You finished this chapter!"}</span>`;
+          const allDone = list().every(isSolvedNow);
+          const lastMsg = timed
+            ? (allDone ? "Run complete! Press Post Your Score \u2192 to post it to the leaderboard." : "Last puzzle of this chapter \u2014 solve every puzzle in the run to finish.")
+            : chapter === 1
+            ? (allDone ? "Chapter 1 complete \u2014 all 8 solved! Press Next Chapter \u2192 for Chapter 2: Chip Logic." : "Last puzzle of Chapter 1! Press Next Chapter \u2192 to continue.")
+            : (allDone ? "You finished everything \u2014 all 14 puzzles solved! Press Finish to get your scorecard." : "Last puzzle! Press Finish to get your scorecard.");
+          els.feedback.innerHTML = `<span class="red-pencil-tick">${svgIcon(ICONS.check)}</span> <span class="feedback-msg">Solved! ${esc(outText)}. ${currentIndex < list().length - 1 ? "Press Next Puzzle \u2192" : lastMsg}</span>`;
         } else if (fromToggle) {
           els.feedback.className = "feedback-banner visible try-again";
           els.feedback.innerHTML = `<span class="feedback-msg">Not yet: ${esc(outText)}. Keep tracing the wires!</span>`;
@@ -1261,11 +1267,7 @@
           els.feedback.innerHTML = "";
         }
       }
-      if (els.next) {
-        const hasNext = currentIndex < list().length - 1;
-        els.next.disabled = !hasNext;
-        els.next.classList.toggle("next-ready", Boolean(solved && hasNext));
-      }
+      updateNextBtn(solved);
       renderPills();
     }
 
@@ -1299,6 +1301,26 @@
       }
     }
 
+    const NEXT_ARROW = ' <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>';
+    function updateNextBtn(solved) {
+      if (!els.next) return;
+      const isLast = currentIndex === list().length - 1;
+      if (!isLast) {
+        els.next.disabled = false;
+        els.next.innerHTML = "Next Puzzle" + NEXT_ARROW;
+      } else if (timed) {
+        els.next.disabled = !runFinished;
+        els.next.innerHTML = (runFinished ? "Post Your Score" : "Finish All " + list().length + " First") + NEXT_ARROW;
+      } else if (chapter === 1) {
+        els.next.disabled = false;
+        els.next.innerHTML = "Next Chapter" + NEXT_ARROW;
+      } else {
+        els.next.disabled = false;
+        els.next.innerHTML = "Finish: Get Scorecard" + NEXT_ARROW;
+      }
+      els.next.classList.toggle("next-ready", Boolean(solved && !els.next.disabled));
+    }
+
     function renderAll() {
       const p = list()[currentIndex];
       if (els.level) els.level.textContent = `Chapter ${chapter} - Level ${p.id}`;
@@ -1307,8 +1329,8 @@
       if (els.desc) els.desc.textContent = p.desc;
       if (els.goal) els.goal.textContent = p.goal;
       if (els.step) els.step.textContent = `Level ${currentIndex + 1} of ${list().length}`;
-      if (els.prev) els.prev.disabled = currentIndex === 0;
-      if (els.next) els.next.disabled = currentIndex === list().length - 1;
+      if (els.prev) els.prev.disabled = currentIndex === 0 && chapter === 1;
+      updateNextBtn(false);
       renderRunBar();
       renderBoard(false);
     }
@@ -1332,8 +1354,24 @@
     if (els.ch2) els.ch2.addEventListener("click", () => switchChapter(2));
     if (els.normal) els.normal.addEventListener("click", () => switchMode(false));
     if (els.timedBtn) els.timedBtn.addEventListener("click", () => switchMode(true));
-    if (els.prev) els.prev.onclick = () => goTo(currentIndex - 1, true);
-    if (els.next) els.next.onclick = () => { if (currentIndex < list().length - 1) goTo(currentIndex + 1, true); };
+    if (els.prev) els.prev.onclick = () => {
+      if (currentIndex > 0) goTo(currentIndex - 1, true);
+      else if (chapter === 2) { chapter = 1; if (timed) startRun(); goTo(CH1.length - 1, true); }
+    };
+    if (els.next) els.next.onclick = () => {
+      if (currentIndex < list().length - 1) { goTo(currentIndex + 1, true); return; }
+      // Last puzzle of a chapter: never a dead button.
+      if (timed) {
+        if (runFinished && els.submitBox) {
+          els.submitBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (els.handle) els.handle.focus({ preventScroll: true });
+        }
+        return;
+      }
+      if (chapter === 1) { switchChapter(2); if (stage) stage.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      const openBtn = $("openScorecardBtn");
+      if (openBtn) openBtn.click();
+    };
     if (els.reset) els.reset.addEventListener("click", () => {
       sw = list()[currentIndex].initial.slice();
       mem = { q: 0, nq: 1 };
